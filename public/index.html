@@ -8,58 +8,54 @@
       name="description"
       content="FRC Team 11328 — HELLCATS 天劫悍猫. FIRST Robotics Competition team based in Shenzhen."
     />
-    <meta name="theme-color" content="#1D1F2A" />
+    <meta name="theme-color" content="#009CDE" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
-    <!-- Kinetic poster-mode diagonal slashes (revealed in Poster Overdrive Mode) -->
+  <body class="phase-blackout">
+    <!-- Pure black intro curtain + energy sweep -->
+    <div class="intro-curtain" aria-hidden="true"></div>
+    <div class="intro-beam" aria-hidden="true"></div>
+
+    <!-- Kinetic poster-mode diagonal slashes (slice in automatically after orbital intro) -->
     <div class="poster-bg" aria-hidden="true">
       <div class="slash slash-crimson"></div>
       <div class="slash slash-orange"></div>
       <div class="slash slash-cyan"></div>
     </div>
 
-    <!-- Subtle atmospheric glow & technical grid -->
+    <!-- Orbital atmospheric glow & technical grid -->
     <div class="ambient-grid" aria-hidden="true"></div>
 
-    <!-- Interactive doodle & particle canvas -->
+    <!-- Meteor shower & transition spark canvas -->
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
     <!-- Main centered stage -->
     <main class="stage">
       <div class="hero-stack">
-        <!-- Interactive Saturn-Cat Mascot (exact vector from logo-positive.svg) -->
-        <div class="mascot-wrap">
-          <div id="mascot-speech" class="mascot-speech" aria-live="polite"></div>
-          <button
-            id="mascot-btn"
-            class="mascot-btn"
-            type="button"
-            aria-label="FRC 11328 Hellcats mascot — click for a surprise"
-            title="Click me!"
-          >
+        <!-- Responsive brand lockup: inline on wide screens, stacked on narrow screens -->
+        <div class="brand-lockup">
+          <!-- Saturn-Cat Mascot (non-clickable, exact logo eye size & color) -->
+          <div class="mascot" id="mascot" aria-hidden="true">
             <svg
               class="mascot-svg"
               viewBox="0 0 1186 1186"
               xmlns="http://www.w3.org/2000/svg"
               style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"
             >
-              <!-- Animated pupils cleanly framed behind the hollow eye sockets -->
-              <g class="mascot-eyes" aria-hidden="true">
+              <!-- Exact-size, exact-color logo pupils behind the hollow eye sockets -->
+              <g class="mascot-eyes">
                 <circle class="eye-bg" cx="449" cy="591" r="98" />
                 <circle class="eye-bg" cx="655" cy="494" r="98" />
                 <g id="pupil-left" class="eye-pupil-group">
-                  <circle class="eye-pupil" cx="449" cy="591" r="38" />
-                  <circle class="eye-glint" cx="462" cy="577" r="10" />
+                  <circle class="eye-pupil" cx="449" cy="591" r="63" />
                 </g>
                 <g id="pupil-right" class="eye-pupil-group">
-                  <circle class="eye-pupil" cx="655" cy="494" r="38" />
-                  <circle class="eye-glint" cx="668" cy="480" r="10" />
+                  <circle class="eye-pupil" cx="655" cy="494" r="63" />
                 </g>
               </g>
 
-              <!-- Exact Saturn-cat silhouette path -->
+              <!-- Exact Saturn-cat silhouette path (hollow eye rings) -->
               <g transform="matrix(1,0,0,1,-1206.954676,-595.650259)">
                 <g transform="matrix(4.166667,0,0,4.166667,0,0)">
                   <g transform="matrix(1,0,0,1,376.37066,278.7616)">
@@ -71,19 +67,19 @@
                 </g>
               </g>
             </svg>
-          </button>
-        </div>
+          </div>
 
-        <!-- Two-line Wordmark: 11328 (italic) + HELLCATS 天劫悍猫 (exact equal width) -->
-        <h1 class="wordmark" id="wordmark" aria-label="11328 HELLCATS 天劫悍猫">
-          <span class="wordmark-line wordmark-num" id="wm-line-1">11328</span>
-          <span class="wordmark-line wordmark-sub" id="wm-line-2">
-            <span class="wordmark-en"
-              >HEL<span class="k-l">L</span><span class="k-c">C</span
-              ><span class="k-a">A</span>TS</span
-            ><span class="wordmark-cn">天劫悍猫</span>
-          </span>
-        </h1>
+          <!-- Two-line Wordmark: 11328 (italic) + HELLCATS 天劫悍猫 (exact equal width) -->
+          <h1 class="wordmark" id="wordmark" aria-label="11328 HELLCATS 天劫悍猫">
+            <span class="wordmark-line wordmark-num" id="wm-line-1">11328</span>
+            <span class="wordmark-line wordmark-sub" id="wm-line-2">
+              <span class="wordmark-en"
+                >HEL<span class="k-l">L</span><span class="k-c">C</span
+                ><span class="k-a">A</span>TS</span
+              ><span class="wordmark-cn">天劫悍猫</span>
+            </span>
+          </h1>
+        </div>
 
         <!-- Minimal action links -->
         <nav class="links" aria-label="Team links">
@@ -173,7 +169,7 @@
       </div>
     </main>
 
-    <!-- Ultra-minimal corner metadata + subtle mode toggle -->
+    <!-- Bottom corner bar: subtle metadata left, randomly drawn cat doodle right -->
     <footer class="corner-bar">
       <div class="corner-left">
         <span class="meta-tag">FRC 11328 · Shenzhen</span>
@@ -186,20 +182,7 @@
           >Sendelta International Academy</a
         >
       </div>
-      <button
-        id="mode-toggle"
-        class="mode-toggle"
-        type="button"
-        aria-pressed="false"
-        title="Toggle Orbital / Poster Mode"
-      >
-        <span class="mode-swatches" aria-hidden="true">
-          <i class="sw sw-cyan"></i>
-          <i class="sw sw-orange"></i>
-          <i class="sw sw-crimson"></i>
-        </span>
-        <span id="mode-label">ORBITAL</span>
-      </button>
+      <div id="corner-doodle" class="corner-doodle" aria-hidden="true"></div>
     </footer>
 
     <script src="./main.js"></script>

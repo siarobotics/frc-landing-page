@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Head and ears outline -->
+  <path d="M 20 116 Q 27 94 36 83 L 38 56 L 59 66 L 88 59 L 97 38 L 113 58 Q 129 64 142 74" />
+  <!-- Side cheek/whisker dashes -->
+  <path d="M 25 126 L 23 138" />
+  <path d="M 137 86 L 148 91" />
+  <!-- Happy closed eyes and :3 mouth -->
+  <path d="M 56 108 L 67 104" />
+  <path d="M 93 96 L 105 92" />
+  <path d="M 72 113 Q 77 115 80 108 Q 86 113 90 107" />
+  <!-- Little card / phone / mug on bottom-left -->
+  <path d="M 41 125 L 62 118 L 72 168 L 48 177 L 46 167" />
+  <path d="M 36 135 L 39 144" />
+  <!-- Round paw holding the card -->
+  <path d="M 45 143 C 53 142 57 149 56 157 C 55 164 47 167 40 165 C 34 162 34 152 38 146 C 40 144 42 143 45 143" />
+  <!-- Belly curve -->
+  <path d="M 71 156 Q 88 163 106 162" />
+  <!-- Bottom curled paw -->
+  <path d="M 113 143 Q 103 150 107 160 Q 116 168 132 165 Q 142 160 133 151" />
+  <!-- Upper right paw/arm -->
+  <path d="M 121 110 Q 141 103 156 101 Q 164 107 161 119 Q 154 128 134 127" />
+  <!-- Right fluffy tail / body fold -->
+  <path d="M 162 120 Q 168 127 170 132 Q 182 135 181 144 Q 173 154 142 157" />
+  <!-- Top-right sparkle -->
+  <path d="M 125 18 L 126 24" stroke-width="5.5" />
+  <path d="M 128 36 L 129 42" stroke-width="5.5" />
+  <path d="M 116 31 L 122 30" stroke-width="5.5" />
+  <path d="M 133 29 L 138 28" stroke-width="5.5" />
+</svg>

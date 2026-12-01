@@ -46,30 +46,26 @@
   --navy: #1d1f2a;
   --ink: #1d1d1b;
 
-  /* Active theme tokens (Orbital Dark default) */
+  /* Orbital intro tokens */
   --bg: #1d1f2a;
   --fg: #f7f8fc;
   --fg-muted: rgba(247, 248, 252, 0.62);
   --mascot-fill: #ffffff;
-  --eye-bg: rgba(29, 31, 42, 0.92);
-  --pupil-fill: #009cde;
+  --eye-bg: #1d1f2a;
   --cn-color: #e0004d;
 
-  --pill-bg: rgba(255, 255, 255, 0.06);
-  --pill-border: rgba(255, 255, 255, 0.14);
-  --pill-hover-bg: rgba(255, 255, 255, 0.12);
-  --pill-hover-border: rgba(0, 156, 222, 0.65);
-
-  --wordmark-width: min(86vw, 760px);
+  --pill-bg: rgba(255, 255, 255, 0.07);
+  --pill-border: rgba(255, 255, 255, 0.16);
+  --pill-hover-bg: rgba(255, 255, 255, 0.14);
+  --pill-hover-border: rgba(0, 156, 222, 0.72);
 }
 
 body.poster-mode {
   --bg: #009cde;
   --fg: #1d1d1b;
-  --fg-muted: rgba(29, 29, 27, 0.78);
+  --fg-muted: rgba(29, 29, 27, 0.8);
   --mascot-fill: #1d1d1b;
   --eye-bg: #ffffff;
-  --pupil-fill: #ff6900;
   --cn-color: #e0004d;
 
   --pill-bg: rgba(29, 31, 42, 0.88);
@@ -95,12 +91,63 @@ body {
   color: var(--fg);
   font-family: "SIA-Sans", "SIA-Sans-SC", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.4s ease;
+  transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s ease;
   user-select: none;
 }
 
-/* ---------- Poster Overdrive Background ---------- */
+/* ---------- Pure Black Intro Curtain & Diagonal Energy Sweep ---------- */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #000000;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.phase-orbital .intro-curtain,
+body.poster-mode .intro-curtain {
+  opacity: 0;
+}
+
+.intro-beam {
+  position: fixed;
+  inset: -40%;
+  z-index: 19;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 44%,
+    rgba(0, 156, 222, 0.65) 48.5%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(255, 105, 0, 0.55) 51.5%,
+    transparent 56%
+  );
+  transform: translateX(-65%);
+  opacity: 0;
+}
+
+body.phase-orbital .intro-beam {
+  animation: intro-beam-sweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes intro-beam-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-60%);
+  }
+  18% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(65%);
+  }
+}
+
+/* ---------- Poster Background Diagonal Slashes ---------- */
 .poster-bg {
   position: fixed;
   inset: 0;
@@ -108,7 +155,7 @@ body {
   overflow: hidden;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.45s ease;
 }
 
 body.poster-mode .poster-bg {
@@ -117,31 +164,33 @@ body.poster-mode .poster-bg {
 
 .slash {
   position: absolute;
-  inset: -20%;
-  transform: translate3d(0, 0, 0);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  inset: -18%;
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .slash-cyan {
   background: var(--cyan);
   clip-path: polygon(22% 0, 100% 0, 86% 100%, 42% 100%);
-  transform: translateX(8%);
+  transform: translate3d(42%, -10%, 0);
 }
 
 .slash-orange {
   background: var(--orange);
   clip-path: polygon(0 0, 38% 0, 52% 100%, 0 100%);
-  transform: translateX(-8%);
+  transform: translate3d(-42%, 10%, 0);
 }
 
 .slash-crimson {
   background: var(--crimson);
   clip-path: polygon(0 0, 14% 0, 0 56%, 100% 100%, 74% 100%, 100% 62%);
+  transform: scale(1.12);
 }
 
 body.poster-mode .slash-cyan,
-body.poster-mode .slash-orange {
-  transform: translateX(0);
+body.poster-mode .slash-orange,
+body.poster-mode .slash-crimson {
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* ---------- Orbital Atmospheric Grid ---------- */
@@ -150,32 +199,37 @@ body.poster-mode .slash-orange {
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  opacity: 0;
   background:
     radial-gradient(
       62vw 52vh at 16% 18%,
-      rgba(0, 156, 222, 0.14),
+      rgba(0, 156, 222, 0.16),
       transparent 70%
     ),
     radial-gradient(
       54vw 48vh at 86% 82%,
-      rgba(224, 0, 77, 0.13),
+      rgba(224, 0, 77, 0.14),
       transparent 70%
     ),
     radial-gradient(
       42vw 38vh at 78% 16%,
-      rgba(255, 105, 0, 0.09),
+      rgba(255, 105, 0, 0.1),
       transparent 70%
     ),
-    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: auto, auto, auto, 30px 30px;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.7s ease;
+}
+
+body.phase-orbital .ambient-grid {
+  opacity: 1;
 }
 
 body.poster-mode .ambient-grid {
-  opacity: 0.25;
+  opacity: 0.22;
 }
 
-/* ---------- Interactive Canvas ---------- */
+/* ---------- Meteor & Spark Canvas ---------- */
 #bg-canvas {
   position: fixed;
   inset: 0;
@@ -185,7 +239,7 @@ body.poster-mode .ambient-grid {
   pointer-events: none;
 }
 
-/* ---------- Main Stage ---------- */
+/* ---------- Main Stage & Responsive Brand Lockup ---------- */
 .stage {
   position: relative;
   z-index: 5;
@@ -200,94 +254,53 @@ body.poster-mode .ambient-grid {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: var(--wordmark-width);
-  max-width: 100%;
-  animation: stage-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  width: min(92vw, 960px);
 }
 
-@keyframes stage-enter {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* ---------- Interactive Saturn-Cat Mascot ---------- */
-.mascot-wrap {
-  position: relative;
-  margin-bottom: clamp(14px, 2.4vh, 26px);
+/* Wide screens: logo inline to the left of wordmark */
+.brand-lockup {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 3.2vw, 44px);
+  width: 100%;
 }
 
-.mascot-speech {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  white-space: nowrap;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  background: var(--navy);
-  color: #ffffff;
-  border: 1.5px solid var(--cyan);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-  opacity: 0;
-  transform: translateY(8px) scale(0.92);
-  pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.mascot-speech.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.mascot-btn {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-  width: clamp(78px, 11vw, 118px);
-  height: clamp(78px, 11vw, 118px);
+/* ---------- Saturn-Cat Mascot (non-clickable, exact logo eyes) ---------- */
+.mascot {
+  flex: 0 0 auto;
+  width: clamp(150px, 19vw, 232px);
+  height: clamp(150px, 19vw, 232px);
   display: grid;
   place-items: center;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
-  filter: drop-shadow(0 10px 26px rgba(0, 156, 222, 0.16));
+  opacity: 0;
+  transform: scale(0.32) rotate(-32deg);
+  filter: drop-shadow(0 0 28px rgba(0, 156, 222, 0.45));
+  will-change: transform, opacity;
 }
 
-.mascot-btn:hover {
-  transform: translateY(-4px) rotate(-4deg) scale(1.06);
-  filter: drop-shadow(0 12px 28px rgba(255, 105, 0, 0.32));
+body.phase-orbital .mascot,
+body.poster-mode .mascot {
+  animation: mascot-orbit-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
 }
 
-.mascot-btn:active {
-  transform: translateY(1px) scale(0.95);
+body.poster-mode .mascot {
+  filter: drop-shadow(0 10px 22px rgba(29, 29, 27, 0.14));
+  transition: filter 0.5s ease;
 }
 
-.mascot-btn.boing {
-  animation: mascot-boing 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes mascot-boing {
+@keyframes mascot-orbit-in {
   0% {
-    transform: scale(1) rotate(0deg);
+    opacity: 0;
+    transform: scale(0.32) rotate(-32deg);
   }
-  30% {
-    transform: scale(1.16, 0.88) rotate(-8deg);
-  }
-  60% {
-    transform: scale(0.94, 1.08) rotate(5deg);
+  65% {
+    opacity: 1;
+    transform: scale(1.06) rotate(4deg);
   }
   100% {
+    opacity: 1;
     transform: scale(1) rotate(0deg);
   }
 }
@@ -300,22 +313,18 @@ body.poster-mode .ambient-grid {
 
 .mascot-body {
   fill: var(--mascot-fill);
-  transition: fill 0.4s ease;
+  transition: fill 0.45s ease;
 }
 
 .eye-bg {
   fill: var(--eye-bg);
-  transition: fill 0.4s ease;
+  transition: fill 0.45s ease;
 }
 
+/* Same exact color as the logo body */
 .eye-pupil {
-  fill: var(--pupil-fill);
-  transition: fill 0.4s ease;
-}
-
-.eye-glint {
-  fill: #ffffff;
-  opacity: 0.9;
+  fill: var(--mascot-fill);
+  transition: fill 0.45s ease;
 }
 
 .eye-pupil-group {
@@ -324,7 +333,7 @@ body.poster-mode .ambient-grid {
   transition: transform 0.08s linear;
 }
 
-.mascot-btn.blink .eye-pupil-group {
+.mascot.blink .eye-pupil-group {
   transform: scaleY(0.08) !important;
   transition: transform 0.07s ease;
 }
@@ -332,11 +341,13 @@ body.poster-mode .ambient-grid {
 /* ---------- Two-Line Wordmark ---------- */
 .wordmark {
   margin: 0;
-  width: 100%;
+  flex: 1 1 auto;
+  width: min(58vw, 660px);
+  max-width: 660px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(4px, 0.9vw, 10px);
+  gap: clamp(4px, 0.85vw, 10px);
   line-height: 0.88;
   user-select: text;
   position: relative;
@@ -354,21 +365,45 @@ body.poster-mode .ambient-grid {
   font-family: "Ethnocentric", sans-serif;
   font-style: italic;
   font-weight: 400;
-  /* Base size overridden precisely by fitWordmark() to match line 2 width */
-  font-size: clamp(64px, 16vw, 195px);
+  font-size: clamp(64px, 14vw, 180px);
   letter-spacing: 0.01em;
   color: var(--fg);
-  text-shadow: 0 6px 34px rgba(0, 156, 222, 0.14);
-  transition: color 0.4s ease, text-shadow 0.4s ease;
+  text-shadow: 0 6px 34px rgba(0, 156, 222, 0.16);
+  transition: color 0.45s ease, text-shadow 0.45s ease;
+
+  /* Kinetic diagonal wipe-in */
+  opacity: 0;
+  clip-path: polygon(0 0, 0 0, -25% 100%, 0 100%);
+  transform: translateX(-28px) skewX(-10deg);
+}
+
+body.phase-orbital .wordmark-num,
+body.poster-mode .wordmark-num {
+  animation: num-slice-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.36s forwards;
+}
+
+@keyframes num-slice-in {
+  0% {
+    opacity: 0;
+    clip-path: polygon(0 0, 0 0, -25% 100%, 0 100%);
+    transform: translateX(-28px) skewX(-10deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: polygon(-12% -10%, 115% -10%, 115% 115%, -12% 115%);
+    transform: translateX(0) skewX(0deg);
+  }
 }
 
 body.poster-mode .wordmark-num {
-  text-shadow: 4px 4px 0 rgba(255, 255, 255, 0.25);
+  text-shadow: 4px 4px 0 rgba(255, 255, 255, 0.24);
 }
 
 .wordmark-sub {
-  /* Base size overridden precisely by fitWordmark() to match line 1 width */
-  font-size: clamp(22px, 5vw, 62px);
+  font-size: clamp(22px, 4.6vw, 58px);
   gap: 0.22em;
   line-height: 1;
 }
@@ -378,7 +413,32 @@ body.poster-mode .wordmark-num {
   font-style: normal;
   font-weight: 400;
   color: var(--fg);
-  transition: color 0.4s ease;
+  transition: color 0.45s ease;
+
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transform: translateX(-14px);
+}
+
+body.phase-orbital .wordmark-en,
+body.poster-mode .wordmark-en {
+  animation: en-wipe-in 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.62s forwards;
+}
+
+@keyframes en-wipe-in {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-14px);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(-10% -5% -10% -5%);
+    transform: translateX(0);
+  }
 }
 
 /* Optical kerning matching wordmark-positive.svg */
@@ -397,39 +457,93 @@ body.poster-mode .wordmark-num {
   font-weight: 700;
   color: var(--cn-color);
   letter-spacing: 0.02em;
-  text-shadow: 0 4px 24px rgba(224, 0, 77, 0.25);
-  transition: color 0.4s ease, text-shadow 0.4s ease;
+  text-shadow: 0 4px 24px rgba(224, 0, 77, 0.28);
+  transition: color 0.45s ease, text-shadow 0.45s ease;
+
+  opacity: 0;
+  transform: scale(1.22) translateY(6px);
+  filter: blur(4px);
+}
+
+body.phase-orbital .wordmark-cn,
+body.poster-mode .wordmark-cn {
+  animation: cn-stamp-in 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.78s forwards;
+}
+
+@keyframes cn-stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.22) translateY(6px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
 }
 
 body.poster-mode .wordmark-cn {
   text-shadow: 2px 2px 0 rgba(29, 29, 27, 0.28);
 }
 
-/* Subtle glitch flash when triggered by easter egg */
+/* Electric chromatic flash during orbital -> poster snap */
 .wordmark.zap {
-  animation: wordmark-zap 0.32s steps(2, end);
+  animation: wordmark-zap 0.34s steps(2, end);
 }
 
 @keyframes wordmark-zap {
   0% {
-    filter: drop-shadow(-4px 0 0 var(--cyan)) drop-shadow(4px 0 0 var(--crimson));
+    filter: drop-shadow(-5px 0 0 var(--cyan)) drop-shadow(5px 0 0 var(--crimson));
   }
   50% {
-    filter: drop-shadow(4px -2px 0 var(--orange)) drop-shadow(-3px 2px 0 var(--cyan));
+    filter: drop-shadow(5px -2px 0 var(--orange)) drop-shadow(-4px 2px 0 var(--cyan));
   }
   100% {
     filter: none;
   }
 }
 
+/* Narrow screens: stack logo cleanly on top of wordmark */
+@media (max-width: 759px) {
+  .brand-lockup {
+    flex-direction: column;
+    gap: clamp(14px, 3.2vw, 24px);
+  }
+
+  .mascot {
+    width: clamp(130px, 36vw, 185px);
+    height: clamp(130px, 36vw, 185px);
+  }
+
+  .wordmark {
+    width: min(88vw, 540px);
+    flex: 0 0 auto;
+  }
+}
+
 /* ---------- Minimal Action Links ---------- */
 .links {
-  margin-top: clamp(26px, 4.6vh, 46px);
+  margin-top: clamp(28px, 5vh, 48px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 12px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+}
+
+body.phase-orbital .links,
+body.poster-mode .links {
+  animation: links-pop-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.96s forwards;
+}
+
+@keyframes links-pop-in {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .pill-group {
@@ -454,8 +568,8 @@ body.poster-mode .wordmark-cn {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.2s ease,
-    border-color 0.2s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
     box-shadow 0.2s ease;
 }
 
@@ -467,10 +581,8 @@ body.poster-mode .wordmark-cn {
 }
 
 .pill:focus-visible,
-.pill-copy:focus-visible,
-.mode-toggle:focus-visible,
-.mascot-btn:focus-visible {
-  outline: 2px solid var(--cyan);
+.pill-copy:focus-visible {
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
@@ -490,12 +602,12 @@ body.poster-mode .wordmark-cn {
   border-radius: 0 999px 999px 0;
   background: var(--pill-bg);
   border: 1px solid var(--pill-border);
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(247, 248, 252, 0.72);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(247, 248, 252, 0.78);
   cursor: pointer;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.25s ease, color 0.2s ease, border-color 0.25s ease;
 }
 
 .pill-copy:hover {
@@ -546,7 +658,7 @@ body.poster-mode .wordmark-cn {
   opacity: 1;
 }
 
-/* ---------- Corner Footer Bar ---------- */
+/* ---------- Corner Footer Bar & Drawn Cat Doodle ---------- */
 .corner-bar {
   position: fixed;
   left: 0;
@@ -554,7 +666,7 @@ body.poster-mode .wordmark-cn {
   bottom: 0;
   z-index: 6;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
   padding: 14px clamp(16px, 3vw, 28px);
@@ -563,16 +675,18 @@ body.poster-mode .wordmark-cn {
   pointer-events: none;
 }
 
-.corner-left,
-.mode-toggle {
-  pointer-events: auto;
-}
-
 .corner-left {
+  pointer-events: auto;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+  opacity: 0;
+  transition: opacity 0.6s ease 0.4s;
+}
+
+body.poster-mode .corner-left {
+  opacity: 1;
 }
 
 .meta-link {
@@ -587,71 +701,53 @@ body.poster-mode .wordmark-cn {
   border-bottom-color: currentColor;
 }
 
-.mode-toggle {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--pill-border);
-  background: var(--pill-bg);
-  color: #f7f8fc;
-  font-family: "SIA-Sans", sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  opacity: 0.72;
-  backdrop-filter: blur(8px);
-  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+.corner-doodle {
+  width: clamp(76px, 11vw, 126px);
+  height: clamp(76px, 11vw, 126px);
+  color: #1d1d1b;
+  opacity: 0;
+  transform: rotate(-3deg);
+  transition: opacity 0.35s ease;
+  filter: drop-shadow(0 3px 0 rgba(255, 255, 255, 0.22));
 }
 
-.mode-toggle:hover {
-  opacity: 1;
-  transform: translateY(-1px);
-  border-color: var(--orange);
+.corner-doodle.drawing {
+  opacity: 0.92;
 }
 
-.mode-swatches {
-  display: inline-flex;
-  gap: 3px;
-}
-
-.sw {
-  display: block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-}
-.sw-cyan {
-  background: var(--cyan);
-}
-.sw-orange {
-  background: var(--orange);
-}
-.sw-crimson {
-  background: var(--crimson);
+.corner-doodle svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
 @media (max-width: 560px) {
   .corner-bar {
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    padding-bottom: 16px;
+    padding-bottom: 14px;
+  }
+  .corner-left {
+    max-width: 65%;
   }
   .meta-dot,
   .meta-link {
     font-size: 11px;
   }
+  .corner-doodle {
+    width: 72px;
+    height: 72px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .intro-curtain,
+  .intro-beam {
+    display: none;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
 }
