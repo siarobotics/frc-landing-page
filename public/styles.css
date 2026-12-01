@@ -179,12 +179,12 @@ body.poster-mode .poster-bg {
   transform: scale(1.04);
 }
 
-/* Aspect-ratio-invariant parallel diagonals (constant 1 : 1.45 / ~55.4° slope on all screens) */
+/* Aspect-ratio-invariant diagonals — orange fans slightly longer down the left edge */
 .slash-orange {
   top: 0;
   left: 0;
-  width: 44vmin;
-  height: 64vmin;
+  width: 42vmin;
+  height: 78vmin;
   background: var(--orange);
   clip-path: polygon(0 0, 100% 0, 0 100%);
   transform: translate3d(-100%, -40%, 0);
@@ -194,7 +194,7 @@ body.poster-mode .poster-bg {
   top: 0;
   left: 0;
   width: 22vmin;
-  height: 32vmin;
+  height: 30vmin;
   background: var(--crimson);
   clip-path: polygon(0 0, 100% 0, 0 100%);
   transform: translate3d(-100%, -60%, 0);
