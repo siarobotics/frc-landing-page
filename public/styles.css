@@ -58,6 +58,10 @@
   --pill-border: rgba(255, 255, 255, 0.16);
   --pill-hover-bg: rgba(255, 255, 255, 0.14);
   --pill-hover-border: rgba(0, 156, 222, 0.72);
+
+  /* Shared doodle scale so the bottom-right crimson triangle always fully contains it */
+  --doodle-size: clamp(78px, 11vmin, 118px);
+  --doodle-pad: calc(var(--doodle-size) * 0.12);
 }
 
 body.poster-mode {
@@ -164,35 +168,47 @@ body.poster-mode .poster-bg {
 
 .slash {
   position: absolute;
-  inset: 0;
   will-change: transform;
   transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Full cyan base plane */
 .slash-cyan {
+  inset: 0;
   background: var(--cyan);
   transform: scale(1.04);
 }
 
-/* Sweeping full-height orange diagonal band along the left (keeps hero cleanly on cyan) */
+/* Aspect-ratio-invariant parallel diagonals (constant 1 : 1.45 / ~55.4° slope on all screens) */
 .slash-orange {
+  top: 0;
+  left: 0;
+  width: 44vmin;
+  height: 64vmin;
   background: var(--orange);
-  clip-path: polygon(0 0, 22% 0, 9% 100%, 0 100%);
-  transform: translate3d(-100%, 0, 0);
-}
-
-/* Crisp crimson slash tucked into the top-left over orange (matches doc-cover.png) */
-.slash-crimson-tl {
-  background: var(--crimson);
-  clip-path: polygon(0 0, 11% 0, 0 46%);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
   transform: translate3d(-100%, -40%, 0);
 }
 
-/* Matching diagonal crimson accent on the far bottom-right */
-.slash-crimson-br {
+.slash-crimson-tl {
+  top: 0;
+  left: 0;
+  width: 22vmin;
+  height: 32vmin;
   background: var(--crimson);
-  clip-path: polygon(100% 62%, 100% 100%, 88% 100%);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  transform: translate3d(-100%, -60%, 0);
+}
+
+/* Bottom-right crimson triangle locked to --doodle-size at the exact same 1 : 1.45 slope
+   so the doodle always sits 100% inside it at every viewport dimension */
+.slash-crimson-br {
+  right: 0;
+  bottom: 0;
+  width: calc(var(--doodle-size) * 2.25);
+  height: calc(var(--doodle-size) * 3.26);
+  background: var(--crimson);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
   transform: translate3d(100%, 40%, 0);
 }
 
@@ -331,10 +347,18 @@ body.poster-mode .mascot {
   transition: fill 0.45s ease;
 }
 
-/* Same exact color as the logo body */
+/* Same exact color as the logo body; optically compensated (-8% linear radius)
+   while white-on-dark to counteract Helmholtz irradiation illusion */
 .eye-pupil {
   fill: var(--mascot-fill);
-  transition: fill 0.45s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.92);
+  transition: fill 0.45s ease, transform 0.45s ease;
+}
+
+body.poster-mode .eye-pupil {
+  transform: scale(1);
 }
 
 .eye-pupil-group {
@@ -712,12 +736,15 @@ body.poster-mode .corner-left {
 }
 
 .corner-doodle {
-  width: clamp(86px, 12vw, 138px);
-  height: clamp(86px, 12vw, 138px);
+  position: fixed;
+  right: var(--doodle-pad);
+  bottom: var(--doodle-pad);
+  width: var(--doodle-size);
+  height: var(--doodle-size);
   color: #1d1d1b;
   opacity: 0;
   transform: rotate(-3deg);
-  filter: drop-shadow(0 3px 0 rgba(255, 255, 255, 0.22));
+  filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.18));
 }
 
 .corner-doodle.drawing {
@@ -735,15 +762,11 @@ body.poster-mode .corner-left {
     padding-bottom: 14px;
   }
   .corner-left {
-    max-width: 65%;
+    max-width: 62%;
   }
   .meta-dot,
   .meta-link {
     font-size: 11px;
-  }
-  .corner-doodle {
-    width: 72px;
-    height: 72px;
   }
 }
 
