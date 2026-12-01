@@ -195,9 +195,14 @@
   }
 
   let nextMeteorAt = 0;
+  let rafId = null;
 
   function tick(now) {
     if (!ctx) return;
+    if (document.hidden) {
+      rafId = null;
+      return;
+    }
     ctx.clearRect(0, 0, width, height);
 
     // Continuous meteor shower once intro finishes
@@ -292,13 +297,19 @@
       ctx.restore();
     }
 
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
   }
 
   if (canvas && ctx) {
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
-    requestAnimationFrame(tick);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && rafId === null) {
+        nextMeteorAt = performance.now() + 300;
+        rafId = requestAnimationFrame(tick);
+      }
+    });
+    rafId = requestAnimationFrame(tick);
   }
 
   // =========================================================
@@ -421,7 +432,20 @@
     }, 2350);
   }
 
-  startIntroSequence();
+  // Wait briefly for the tiny preloaded WOFF2 wordmark fonts so fitWordmark()
+  // locks widths cleanly before the blackout curtain lifts (max 350ms wait).
+  const fontsReady =
+    document.fonts && document.fonts.ready
+      ? Promise.race([
+          document.fonts.ready,
+          new Promise((resolve) => setTimeout(resolve, 350)),
+        ])
+      : Promise.resolve();
+
+  fontsReady.then(() => {
+    fitWordmark();
+    startIntroSequence();
+  });
 
   // =========================================================
   // 7. DevTools Console Easter Egg

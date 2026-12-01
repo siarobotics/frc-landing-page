@@ -9,5 +9,8 @@ Simple static landing page for **FRC Team 11328 — HELLCATS 天劫悍猫**.
 
 ## Notes
 
-- **Fonts**: Full font files are currently bundled in `public/assets/fonts/`. Subsetting/converting to `.woff2` (especially `CKTKingKong.otf` for `天劫悍猫`) can be done later as an optimization pass.
-- **Intro & Motion**: Loads from a black screen through an orbital kinetic reveal and automatically transitions into the diagonal Pantone poster backdrop, followed by a continuous ambient meteor shower and a randomly chosen hand-drawn cat doodle (`doodle-1.svg`–`doodle-3.svg`) drawing itself in the bottom-right corner.
+- **Fonts**: Subsetted to minimal `.woff2` files (~12 KB total, down from ~11.7 MB) in `public/assets/fonts/`. Full original fonts live in `work/fonts-full/`. To regenerate or add characters, edit `JOBS` in `work/subset-fonts.py` and run:
+  ```bash
+  uv run work/subset-fonts.py
+  ```
+- **Intro & Motion**: Loads from a black screen through an orbital kinetic reveal and automatically transitions into the diagonal Pantone poster backdrop, followed by a continuous ambient meteor shower (automatically paused in background tabs) and a randomly chosen hand-drawn cat doodle (`doodle-1.svg`–`doodle-3.svg`) drawing itself in the bottom-right corner.
