@@ -9,7 +9,6 @@ Simple static landing page for **FRC Team 11328 — HELLCATS 天劫悍猫**.
 
 ## Notes
 
-- **TBA Icon**: `public/assets/svg/tba-lamp.svg` currently contains a clean geometric lamp SVG. You can overwrite it directly with the official `https://www.thebluealliance.com/images/tba_lamp.svg` anytime.
 - **Fonts**: Full font files are currently bundled in `public/assets/fonts/`. Subsetting/converting to `.woff2` (especially `CKTKingKong.otf` for `天劫悍猫`) can be done later as an optimization pass.
 - **Easter Eggs**:
   - The Saturn-cat mascot's eyes follow your cursor and occasionally blink.

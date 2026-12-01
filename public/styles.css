@@ -529,8 +529,9 @@ body.poster-mode .wordmark-cn {
 }
 
 .pill-icon-tba {
-  filter: invert(1);
-  opacity: 0.92;
+  width: auto;
+  height: 18px;
+  opacity: 0.95;
 }
 
 .pill-arrow {
