@@ -342,35 +342,38 @@
       return;
     }
 
-    // Prepare each stroke hidden, then draw them sequentially like a marker
-    let delay = 0;
+    // Animate each stroke sequentially like a marker pen via Web Animations API
+    // (immune to CSS transition batching on freshly-inserted SVG nodes)
+    container.classList.add("drawing");
+    let delayMs = 0;
+
     paths.forEach((el) => {
       if (typeof el.getTotalLength === "function") {
         const len = Math.max(el.getTotalLength(), 1);
-        el.style.strokeDasharray = `${len}`;
-        el.style.strokeDashoffset = `${len}`;
-        const dur = Math.min(0.42, Math.max(0.14, len / 340));
-        el.style.transition = `stroke-dashoffset ${dur.toFixed(2)}s cubic-bezier(0.35, 0, 0.25, 1) ${delay.toFixed(2)}s`;
-        delay += dur * 0.52;
-      } else {
-        el.style.opacity = "0";
-        el.style.transition = `opacity 0.2s ease ${delay.toFixed(2)}s`;
-        delay += 0.1;
+        const dash = len + 2;
+        el.style.strokeDasharray = `${dash}`;
+        el.style.strokeDashoffset = `${dash}`;
+
+        const durMs = Math.round(Math.min(420, Math.max(110, len * 2.2)));
+        if (typeof el.animate === "function") {
+          el.animate(
+            [
+              { strokeDashoffset: dash, opacity: 0 },
+              { strokeDashoffset: dash, opacity: 1, offset: 0.02 },
+              { strokeDashoffset: 0, opacity: 1 },
+            ],
+            {
+              duration: durMs,
+              delay: delayMs,
+              easing: "cubic-bezier(0.32, 0, 0.22, 1)",
+              fill: "both",
+            }
+          );
+        } else {
+          el.style.strokeDashoffset = "0";
+        }
+        delayMs += Math.round(durMs * 0.62);
       }
-    });
-
-    container.classList.add("drawing");
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        paths.forEach((el) => {
-          if (typeof el.getTotalLength === "function") {
-            el.style.strokeDashoffset = "0";
-          } else {
-            el.style.opacity = "1";
-          }
-        });
-      });
     });
   }
 
